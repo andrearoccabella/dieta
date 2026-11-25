@@ -588,15 +588,73 @@ const PLAN=[[ // settimana 1
 ]];
 const TARGET=[80,229,46,1655];
 
+return{PLAN,TARGET}})()},
+  {from:'2026-11-30',kcal:'1.650',label:'dieta di dicembre',...(()=>{
+const SUCCO=i('Succo di frutta',150,'g','Senza zucchero aggiunto');
+const YOG=i('Yogurt alla frutta parz. scremato',1,'vasetto');
+const COL_T=[D('Toast, sottilette e prosciutto cotto',[i('Pancarrè',60),i('Sottilette',30),i('Prosciutto cotto',20)],'Anche senza tostarlo'),SUCCO];
+const COL_A=[YOG,i('Granola',50,'g','Senza frutta disidratata o cioccolato'),SUCCO];
+const COL_C=[YOG,i('Biscotti secchi senza latte e uova',50),SUCCO];
+const COL_F=[i('Formaggio cremoso delattosato',50),i('Pane bianco',60),SUCCO];
+const COL_B=[SUCCO,i('Pane bianco',50),i('Marmellata con fruttosio',3,'cucchiaino')];
+const CHOC=[i('Cioccolato fondente',20)];
+const PAND=[D('Pandoro',[i('Panettone',60)],'Nel piano il piatto è "Pandoro" e l\'ingrediente è panettone')];
+const PARM=[i('Biscotti secchi',30,'g','Senza cioccolato, cacao, marmellata o burro')];
+const day=(col,mm,pr,me,ce,sp,arco,tot)=>({meals:[['Colazione',col],['Metà mattina',mm],['Pranzo',pr],['Merenda',me],['Cena',ce],['Spuntino serale',sp],['Arco della giornata',arco],['Pasto aggiuntivo',PARM]],tot});
+const pan=(t,g)=>i(t==='a'?'Pane arabo':'Pane integrale',g);
+const olio=q=>i('Olio extra vergine di oliva',q,'cucchiaino');
+const VC='Verdure del piano, niente patate o legumi';
+const BARR=i('Barrette ai cereali',25,'g','Senza frutta, cioccolato o altre aggiunte');
+const PURE=D('Purè di patate',[i('Patate',100),i('Latte parzialmente scremato',100),i('Burro',10),i('Parmigiano grattugiato',5),i('Noce moscata',0,'qb')],'Patate lesse schiacciate, poi a fuoco lento con burro, latte e parmigiano');
+const VELL=n=>i(n,200,'g','Fatta in casa o pronta, senza panna');
+const TONNO=q=>i("Tonno sott'olio",q,'g',"Scola bene l'olio");
+const SEPPIE=D('Riso con le seppie',[i('Riso',80),i('Seppie',40)],'Seppie fresche o surgelate, in padella con parte del condimento');
+const PASS=D('Passato di verdure',[i('Misto di verdure cotte',200)],VC);
+const MINE=D('Minestrone',[i('Misto di verdure cotte',200)],VC);
+const LEG='Ammollo circa 8 ore, meglio in pentola a pressione';
+
+const PLAN=[[ // settimana 1
+ day(COL_T,[i('Ananas',140)],[i('Ceci secchi',90,'g',LEG),TONNO(60),i('Indivia',100)],[i('Melone invernale',150)],
+   [i('Manzo magro',200),i('Carote',150)],CHOC,[pan('a',70),olio(2)],[105,208,51,1706]),
+ day(COL_A,[i('Cachi',100),BARR],[D('Pasta al pesto',[i('Pasta di semola',90),i('Pesto alla genovese',20)]),i('Bieta',200)],[YOG],
+   [VELL('Vellutata di zucca'),i('Mozzarella delattosata',100),i('Finocchi',100)],CHOC,[pan('i',70),olio(2)],[60,276,66,1938]),
+ day(COL_C,[i('Banane',50)],[SEPPIE,i('Cicoria',200)],[i('Banane',50)],
+   [i('Orata',200,'g','Pesata pulita: se intera aggiungi il 15% per la lisca'),PURE],CHOC,[pan('i',60),olio(2)],[79,254,51,1792]),
+ day(COL_F,[i('Pere',100),i('Parmigiano',30)],[D('Couscous con verdure',[i('Couscous',90),i('Misto di verdure cotte',160)],VC),i('Finocchi',200)],[i('Pere',100)],
+   [D('Uova strapazzate',[i('Uova',2,'n')]),i('Rapa',100),i('Avocado',80)],PAND,[pan('a',70),olio(2)],[68,260,60,1848]),
+ day(COL_T,[i('Noci secche',20)],[D('Piadina, bresaola, parmigiano e rucola',[i('Piadina',90),i('Bresaola',30),i('Parmigiano',20),i('Rucola',30)],'Parmigiano a scaglie; piadina scaldata sulla piastra')],[i('Ananas',140)],
+   [i('Merluzzo o Nasello',250,'g','Pesato pulito: con la lisca aggiungi il 5%; anche surgelato'),i('Porri',200)],CHOC,[pan('i',60),olio(2)],[96,187,64,1706]),
+ day(COL_B,[i('Cachi',100),i('Mandorle',20)],[SEPPIE,i('Indivia',100)],[YOG],
+   [D('Passato di zucchine',[i('Zucchine',200)]),i('Hamburger vegetale',150,'g','Di soia, surgelato; massimo 8 g di carboidrati'),i('Cicoria',200)],PAND,[pan('a',70),olio(3)],[72,282,47,1836]),
+ day(COL_A,[i('Cachi',100)],[D('Spaghetti aglio, olio e peperoncino',[i('Pasta integrale',90),i('Aglio',1,'spicchio'),i('Olio extra vergine di oliva',3.5,'cucchiaino'),i('Peperoncino',0,'qb')]),i('Finocchi',200)],[i('Pere',100)],
+   [PASS,D("Insalatona con tonno sott'olio e patate",[TONNO(90),i('Misto di verdure crude',200),i('Patate',100)],'Almeno 3 ortaggi diversi; patate lesse a dadini')],CHOC,[pan('i',60),olio(2)],[63,249,60,1785]),
+],[ // settimana 2
+ day(COL_T,[i('Ananas',140)],[i('Misto legumi secchi',90,'g',LEG),TONNO(60),i('Indivia',100)],[i('Melone invernale',150)],
+   [i('Vitello magro',220),i('Carote',150)],CHOC,[pan('a',70),olio(2)],[109,209,46,1686]),
+ day(COL_A,[i('Cachi',100),BARR],[D('Pasta con i funghi',[i('Pasta di semola',100),i('Funghi',50)],'Funghi a fettine in padella, anche surgelati'),i('Finocchi',200)],[YOG],
+   [VELL('Vellutata di asparagi'),i('Scamorza delattosata',80,'g','Fresca, non affumicata'),i('Rapa',100)],CHOC,[pan('i',70),olio(2)],[60,291,65,1991]),
+ day(COL_C,[i('Banane',50)],[D('Riso con le verdure',[i('Riso',80),i('Misto di verdure cotte',80)],VC),i('Cicoria',200)],[i('Banane',50)],
+   [i('Platessa',200,'g','Filetti, anche surgelati'),PURE],CHOC,[pan('i',60),olio(2)],[69,255,40,1653]),
+ day(COL_F,[i('Pere',100),i('Parmigiano',30)],[D('Couscous in insalata',[i('Couscous',90),i('Misto di verdure crude',160)],'Almeno 3 ortaggi diversi, niente patate o legumi'),i('Finocchi',200)],[i('Pere',100)],
+   [D('Uova alla coque',[i('Uova',2,'n')]),i('Rapa',100),i('Avocado',80)],PAND,[pan('a',70),olio(2)],[66,258,60,1835]),
+ day(COL_T,[i('Noci secche',20)],[D('Piadina, mozzarella delattosata e verdure',[i('Piadina',100),i('Mozzarella delattosata',40),i('Misto di verdure cotte',60)],'Piadina senza latte o lievito; verdure del piano')],[i('Ananas',140)],
+   [i('Dentice',180,'g','Filetti, anche surgelati'),i('Lattuga',100)],CHOC,[pan('i',60),olio(2)],[73,186,70,1666]),
+ day(COL_B,[i('Cachi',100),i('Mandorle',20)],[D('Riso al pomodoro',[i('Riso',90),i('Salsa di pomodoro',60)]),i('Indivia',100)],[YOG],
+   [MINE,i('Cotoletta vegetale',120,'g','Di soia, surgelata; massimo 14 g di carboidrati'),i('Cicoria',200)],PAND,[pan('a',70),olio(2.5)],[56,302,48,1862]),
+ day(COL_A,[i('Cachi',100)],[D('Spaghetti al burro delattosato',[i('Pasta integrale',60),i('Burro delattosato',50)]),i('Finocchi',200)],[i('Pere',100)],
+   [MINE,D("Insalatona con tonno sott'olio",[TONNO(120),i('Misto di verdure crude',300)],'Almeno 3 ortaggi diversi')],CHOC,[pan('i',60),olio(2)],[66,213,89,1914]),
+]];
+const TARGET=[80,228,46,1650];
+
 return{PLAN,TARGET}})()}]}
 };
 const allWeeks=p=>PEOPLE[p].phases.flatMap(ph=>ph.PLAN);
 const WHO=['andrea','silvia'];
 const mealCls=mn=>({'Colazione':'m-col','Metà mattina':'m-snack','Merenda':'m-snack','Spuntino serale':'m-snack','Pranzo':'m-pranzo','Cena':'m-cena'})[mn]||'m-other';
 const DAYS=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
-const CATS={Primi:['Lenticchie secche','Fagioli secchi','Pasta di semola','Pasta integrale','Pastina','Riso','Couscous','Farro','Gnocchi di patate','Tortellini freschi','Vellutata di zucca','Vellutata di asparagi'],
- 'Carne, pesce, uova e formaggi':['Petto di pollo','Coscia di pollo','Hamburger di pollo','Fesa di tacchino arrosto','Manzo magro','Vitello magro','Orata','Sogliola','Salmone fresco','Tonno fresco',"Tonno sott'olio",'Tonno al naturale','Frutti di mare','Uova','Feta','Parmigiano','Parmigiano grattugiato','Stracchino delattosato','Scamorza delattosata','Gamberi','Merluzzo o Nasello','Prosciutto cotto','Salmone affumicato','Sottilette','Bresaola','Platessa','Scamorza','Pecorino grattugiato'],
- 'Verdure':['Bieta','Carote','Cetrioli','Cipolle','Fagiolini','Finocchi','Funghi','Indivia','Insalata mista','Lattuga','Misto di verdure cotte','Misto di verdure crude','Patate','Peperoni','Piselli freschi','Rapa','Zucchine','Cavolini di Bruxelles','Cicoria','Verza','Rucola','Spinaci','Fagioli freschi','Carciofi','Pomodori'],
+const CATS={Primi:['Lenticchie secche','Fagioli secchi','Pasta di semola','Pasta integrale','Pastina','Riso','Couscous','Farro','Gnocchi di patate','Tortellini freschi','Ceci secchi','Misto legumi secchi','Vellutata di zucca','Vellutata di asparagi'],
+ 'Carne, pesce, uova e formaggi':['Petto di pollo','Coscia di pollo','Hamburger di pollo','Fesa di tacchino arrosto','Manzo magro','Vitello magro','Orata','Sogliola','Salmone fresco','Tonno fresco',"Tonno sott'olio",'Tonno al naturale','Frutti di mare','Uova','Feta','Parmigiano','Parmigiano grattugiato','Stracchino delattosato','Scamorza delattosata','Gamberi','Merluzzo o Nasello','Prosciutto cotto','Salmone affumicato','Sottilette','Bresaola','Platessa','Scamorza','Pecorino grattugiato','Seppie','Dentice','Mozzarella delattosata','Formaggio cremoso delattosato','Hamburger vegetale','Cotoletta vegetale'],
+ 'Verdure':['Bieta','Carote','Cetrioli','Cipolle','Fagiolini','Finocchi','Funghi','Indivia','Insalata mista','Lattuga','Misto di verdure cotte','Misto di verdure crude','Patate','Peperoni','Piselli freschi','Rapa','Zucchine','Cavolini di Bruxelles','Cicoria','Verza','Rucola','Spinaci','Fagioli freschi','Carciofi','Pomodori','Porri','Aglio'],
  'Frutta e frutta secca':['Ananas','Banane','Cachi','Fichi','Kiwi','Mandorle','Mele','Melone estivo','Melone invernale','Noci secche','Pere','Prugne','Uva','Avocado','Pinoli']};
 // reparto anche per prodotti che non sono nella dieta (es. sostituzioni): parole chiave a inizio parola
 const CAT_KW=[
@@ -630,6 +688,7 @@ function fq(x,q=x.q){
   if(u==='tazzina')return q+(q===1?' tazzina':' tazzine');
   if(u==='cucchiaino')return frac(q)+(q<=1?' cucchiaino':' cucchiaini');
   if(u==='qb')return 'q.b.';
+  if(u==='spicchio')return q+(q===1?' spicchio':' spicchi');
   return q+' '+u;
 }
 const GRAMS={'Olio extra vergine di oliva':4,'Marmellata con fruttosio':10,'Yogurt alla frutta parz. scremato':125};
