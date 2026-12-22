@@ -43,7 +43,7 @@
 body.silvia{--accent:var(--ps); --accent-soft:var(--ps-soft)}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;padding:0 16px}
-.wrap{max-width:680px;margin:0 auto;padding-block:20px 60px;display:flex;flex-direction:column;gap:16px}
+.wrap{max-width:680px;margin:0 auto;padding-block:0 20px;display:flex;flex-direction:column;gap:16px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 h1{font-family:var(--display);font-weight:400;font-size:1.7rem;margin:0;line-height:1.1;text-wrap:balance}
 .sub{color:var(--muted);font-size:.85rem;margin:2px 0 0}
@@ -58,62 +58,61 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 .who button[aria-pressed="true"][data-p="andrea"]{border-color:var(--pa);box-shadow:inset 0 0 0 1px var(--pa)}
 .who button[aria-pressed="true"][data-p="silvia"]{border-color:var(--ps);box-shadow:inset 0 0 0 1px var(--ps)}
 .who button[data-p="andrea"] b{color:var(--pa)} .who button[data-p="silvia"] b{color:var(--ps)}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.06);
-  padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
-.navin{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
-.dayrow{display:grid;grid-template-columns:auto 1fr auto;gap:5px;align-items:stretch}
-.dayrow .arrow{padding:0 9px}
-.whorow{display:grid;grid-template-columns:1fr auto;gap:6px}
-.whorow .who button{padding:8px 10px;align-items:baseline}
-.whorow .who button span{white-space:nowrap;font-size:.7rem}
-body{padding-bottom:calc(var(--barh,190px) + 24px)}
-.dayonly{display:flex;flex-direction:column;gap:8px}
-body:has(#dayView[style*="none"]) .dayonly{display:none}
-/* barra in basso: pannello chiaro staccato dal resto (chiaro anche in tema scuro) */
-.nav{--bg:#f3f5f1;--surface:#ffffff;--ink:#1c2a22;--muted:#5f6f65;--line:#d3dbd5;--warn:#b5652a;--pa:#2f5d46;--ps:#8a4a6b;--accent:#2f5d46;--accent-soft:#e2ece5;color-scheme:light;
-  left:max(8px,calc((100% - 720px)/2));right:max(8px,calc((100% - 720px)/2));bottom:calc(8px + env(safe-area-inset-bottom,0px));
-  padding:10px;border:1px solid rgba(0,0,0,.06);border-radius:22px;background:#f7f9f6;color:var(--ink);
-  box-shadow:0 10px 34px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.12)}
+/* in alto, sempre visibile: di chi */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.top{position:sticky;top:0;z-index:12;background:var(--bg);margin:0 -16px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.top .who{gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
+.top .who.three{grid-template-columns:repeat(3,1fr)}
+.top .who button{border:0;background:transparent;border-radius:10px;min-height:44px;padding:4px 14px;align-items:center;justify-content:center;gap:8px;box-shadow:none!important}
+.top .who button b{font-size:1rem}
+.top .who button span{font:500 .8rem var(--body)}
+.top .who button[aria-pressed="true"]{background:var(--accent)}
+.top .who button[aria-pressed="true"] b,.top .who button[aria-pressed="true"] span{color:var(--bg)}
+body[data-view="shop"] .top .who:not(.three),body:not([data-view="shop"]) .top .three{display:none}
+/* pannello in basso: chiaro anche in tema scuro */
+body{padding-bottom:calc(var(--barh,130px) + 24px + env(safe-area-inset-bottom,0px))}
+.nav{--bg:#f3f5f1;--surface:#ffffff;--ink:#1c2a22;--muted:#5f6f65;--line:#d3dbd5;--warn:#b5652a;--accent:#2f5d46;--accent-soft:#e2ece5;color-scheme:light;
+  position:fixed;z-index:15;left:max(8px,calc((100% - 720px)/2));right:max(8px,calc((100% - 720px)/2));bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  padding:8px;border:1px solid rgba(0,0,0,.06);border-radius:22px;background:#f7f9f6;color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.12)}
 body.silvia .nav{--accent:#8a4a6b;--accent-soft:#f1e4ea}
 @media (prefers-color-scheme:dark){.nav{box-shadow:0 10px 34px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}}
-.nav .navin{gap:9px}
-.nav .days button{padding:8px 0;border-radius:11px}
-.nav .days button b{font-size:.88rem}
-.nav .arrow{font-size:1.3rem}
-.nav #goToday{font-weight:700;font-size:.9rem;padding:0 11px}
-.nav .who button[aria-pressed="true"][data-p]{background:var(--accent);border-color:var(--accent);box-shadow:none}
-.nav .who button[aria-pressed="true"] b,.nav .who button[aria-pressed="true"] span{color:var(--bg)}
-.nav .whorow .who{min-width:0}
-.nav .whorow .who button{min-width:0;padding:9px 9px;gap:6px}
-.nav .who button b{font-size:.95rem}
-.nav .whorow .who button span{font-size:.7rem;white-space:nowrap}
-@media (max-width:400px){.nav .whorow .who button span small{display:none}}
-.nav .views{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px}
-.nav .views button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:700 1rem var(--body);cursor:pointer}
+.navin{display:flex;flex-direction:column;gap:8px}
+.strip{position:relative;display:flex;gap:5px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;margin:0 -8px;padding:0 8px;scroll-padding:0 8px}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip button{flex:0 0 calc((100% - 30px)/6.5);scroll-snap-align:start;min-width:0;min-height:52px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:5px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--body);line-height:1.25;user-select:none;-webkit-user-select:none}
+.strip button.mon{margin-left:7px}.strip button:first-child{margin-left:0}
+.strip button b{font-size:.92rem;font-weight:600}
+.strip button span{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.strip button.today b{color:var(--warn)}
+.strip button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.strip button[aria-pressed="true"] b,.strip button[aria-pressed="true"] span{color:#fff}
+body:not([data-view="day"]) #days,body:not([data-view="shop"]) #shopDays{display:none}
+.lastrow{display:flex;gap:6px}
+.nav .views{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:3px}
+.nav .views button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:700 1rem var(--body);cursor:pointer}
 .nav .views button svg{width:21px;height:21px}
-.nav .views button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
-/* spesa: per chi e giorni nella barra */
-.shoponly{display:none;flex-direction:column;gap:8px}
-body:has(#shopView:not([hidden])) .shoponly{display:flex}
-.nav #shopWho{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.nav #shopWho button{padding:9px 4px;font-weight:600;font-size:.88rem;border-radius:10px}
-.nav .dscroll{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;overscroll-behavior-x:contain}
-.nav .dscroll::-webkit-scrollbar{display:none}
-.nav .dscroll.drag{cursor:grabbing;scroll-snap-type:none}
-.nav .dscroll .chip{flex:0 0 calc((100% - 24px)/7);scroll-snap-align:start;padding:8px 0;border-radius:11px;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
-.nav .dscroll .chip b{font-size:.88rem;font-weight:600}
-.nav .dscroll .chip span{font:.72rem var(--mono);opacity:.8}
-.nav .dscroll .chip.today{box-shadow:inset 0 -3px 0 var(--warn)}
-.nav #shopWho button{padding:10px 4px}
+.nav .views button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.today-btn{border:1px solid var(--warn);background:var(--surface);color:var(--warn);border-radius:14px;padding:0 15px;font:700 .95rem var(--body);cursor:pointer}
+.today-btn[hidden],body:not([data-view="day"]) .today-btn{display:none}
+.top .who button span{white-space:nowrap}
+@media (max-width:380px){.top .who button{padding:4px 6px;gap:6px}.top .who button b{font-size:.95rem}.top .who button span{font-size:.74rem}.tool{font-size:.86rem!important;padding:8px 6px!important}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--barh,80px) + 18px + env(safe-area-inset-bottom,0px));z-index:21;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:.85rem;min-height:0;pointer-events:none}
 #toast:empty{display:none}
 #undoBar{bottom:calc(var(--barh,80px) + 18px + env(safe-area-inset-bottom,0px))}
-#shopList .item{grid-template-columns:22px 1fr}
-.nmrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.nmrow .q{white-space:normal;text-align:right;flex:none;max-width:55%}
-#shopList .item .nm{min-width:0;flex:1}
-.dayhead .wklabel{flex-direction:row;gap:6px;align-items:baseline;margin-top:2px;min-width:0;flex-wrap:wrap}
-.dayhead .wklabel b{font-size:.82rem;color:var(--muted);font-weight:500}
+/* spesa compatta: riga = preso, freccia = dettagli */
+.shoptools{display:flex;gap:8px;flex-wrap:wrap}
+.tool{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:12px;padding:8px 12px;font:600 .92rem var(--body);cursor:pointer}
+.srw{border-top:1px solid var(--line)}
+.cat h3+.srw{border-top:0}
+.srw .ln{display:flex;align-items:stretch}
+.srw label{flex:1;min-width:0;display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;min-height:48px;padding:8px 0 8px 14px;cursor:pointer}
+.srw .q{font-weight:600;font-size:.92rem;color:var(--accent);text-align:right;max-width:9.5em}
+.srw .nm{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.more{flex:0 0 44px;border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.more svg{width:18px;height:18px;transition:transform .15s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.srw .det{padding:0 16px 12px 50px}
 .weeks{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
 .seg button,.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .82rem var(--body);padding:6px 11px;border-radius:8px;cursor:pointer}
@@ -132,8 +131,9 @@ body:has(#shopView:not([hidden])) .shoponly{display:flex}
 .days button[aria-pressed="true"] b,.days button[aria-pressed="true"] span{color:var(--bg)}
 .days button.today,.grid14 .chip.today{box-shadow:inset 0 -3px 0 var(--warn)}
 .banner{font-size:.85rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:10px 12px}
-.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.dayhead h2{font-family:var(--display);font-weight:400;font-size:1.35rem;margin:0}
+.dayhead h2{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0}
+.daysub{display:flex;justify-content:space-between;gap:10px;margin:3px 0 0;font-size:.92rem;color:var(--muted)}
+.daysub b{font-weight:600;color:var(--ink)}
 .prog{font:500 .82rem var(--mono);color:var(--muted)}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
@@ -283,27 +283,77 @@ input[type=date],input[type=text]{font:inherit;padding:7px 9px;border:1px solid 
 .hint{color:var(--muted);font-size:.82rem;padding:2px 14px 10px}
 textarea.copy{position:absolute;left:-9999px}
 @media (max-width:420px){.subform{grid-template-columns:1fr 76px 26px;padding-left:24px} .macros{grid-template-columns:repeat(2,1fr)} h1{font-size:1.45rem} .addrow{grid-template-columns:1fr 80px} .addrow .btn{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.meal h3{padding:0;margin:0}
+.mh{width:100%;min-height:46px;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:inherit;font:700 .86rem var(--body);text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;cursor:pointer;text-align:left}
+.mh em{margin-left:auto;opacity:1!important;font:600 .86rem var(--body)!important}
+.mh svg{width:18px;height:18px;transition:transform .15s}
+.mh[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.meal.full .mh em{background:var(--mc);color:var(--surface);border-radius:999px;padding:3px 10px}
+.row{cursor:pointer;padding:0 0 2px}
+.row .item{grid-template-columns:24px 1fr auto auto;gap:12px;align-items:center;min-height:50px;padding:8px 8px 6px 14px}
+.item input,.srw input{width:24px;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}
+.row .q,.ingl i{font:600 .92rem var(--body);color:var(--ink)}
+.row .nm{font-size:1rem}
+.tip{font-size:.84rem;color:var(--muted)}
+.ingl{padding:0 8px 0 50px;gap:12px;font-size:.94rem;min-height:44px}
+.ingl i{font-weight:500;color:var(--muted)}
+.sb{width:auto;height:40px;padding:0 6px;border:0;border-radius:10px;font:600 .86rem var(--body);color:var(--accent);background:transparent}
+.sb.has{background:var(--accent-soft);color:var(--warn)}
+.row.on .q,.row.on .ingl i{color:var(--done)}
+.macros b,.macros span{font-family:var(--body)}
+/* pannello "Cambia" */
+.sheet{border:0;padding:0;width:min(560px,100%);max-width:100%;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.sheet::backdrop{background:rgba(10,18,14,.5)}
+.sheet form{display:flex;flex-direction:column;gap:14px;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font:400 1.3rem/1.25 var(--display);margin:0}
+.sheet h2 small{display:block;font:500 .9rem var(--body);color:var(--muted);margin-top:3px}
+.sheet .lb{font-weight:600;font-size:.92rem;margin:0 0 6px}
+.shrow{display:grid;grid-template-columns:1fr 104px auto;gap:8px;margin-bottom:8px;align-items:center}
+.shrow.one{grid-template-columns:1fr 104px}
+.sheet input[type=text]{font-size:16px;min-height:46px;padding:8px 12px;border-radius:12px;width:100%}
+.shrow .del{min-width:36px;min-height:44px;font-size:1.4rem}
+.link{border:0;background:transparent;color:var(--accent);font:600 .92rem var(--body);padding:6px 0;cursor:pointer;text-align:left}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.pick button{min-height:46px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font:600 .95rem var(--body);cursor:pointer;padding:6px}
+.pick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.sheet .hintx{font-size:.86rem;color:var(--muted);margin:0}
+.sheet .err{color:var(--warn);font-weight:600;font-size:.9rem;margin:0}
+.sheet .err:empty{display:none}
+.shacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shacts .btn{min-height:48px;border-radius:12px;font-size:1rem}
+.shacts .wide{grid-column:1/-1}
+.addrow{padding:0}.addrow[hidden]{display:none}
+.addrow input{font-size:16px!important;min-height:44px}.addrow .btn{min-height:44px}
+.gbtn{min-height:42px;border-style:solid}
+.minor,.back{min-height:36px}
+.back{padding:4px 14px}
+.extra .item{align-items:center;min-height:48px}
+.extra .del{min-width:44px;min-height:40px}
+@media (prefers-reduced-motion:reduce){.bar i,.mh svg,.more svg{transition:none}}
 </style>
 
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Dieta Andrea e Silvia</h1>
-      <p class="sub">Piani Dott.ssa Caldini · 16 settimane, il piano si ripete ogni 2</p>
+  <div class="top" id="topBar">
+    <h1 class="sr">Dieta Andrea e Silvia</h1>
+    <div class="who" role="group" aria-label="Di chi è il piano">
+      <button data-p="andrea" id="who-andrea"><b>Andrea</b><span></span></button>
+      <button data-p="silvia" id="who-silvia"><b>Silvia</b><span></span></button>
     </div>
-  </header>
+    <div class="who three" role="group" aria-label="Per chi fai la spesa" id="shopWho">
+      <button data-w="both"><b>Entrambi</b></button><button data-w="andrea"><b>Andrea</b></button><button data-w="silvia"><b>Silvia</b></button>
+    </div>
+  </div>
 
   <div class="search" role="search" id="mainSearch">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    <input type="search" id="q" placeholder="Cerca un alimento o sostituiscilo in tutti i giorni" aria-label="Cerca un alimento" autocomplete="off">
+    <input type="search" id="q" placeholder="Cerca un alimento" aria-label="Cerca un alimento" autocomplete="off">
     <button id="qClear" type="button" aria-label="Cancella ricerca" hidden>×</button>
   </div>
   <section id="searchView" hidden style="flex-direction:column;gap:10px"></section>
 
   <section id="dayView" style="display:flex;flex-direction:column;gap:14px">
     <div id="banner" class="banner" hidden></div>
-    <div class="dayhead"><div><h2 id="dayTitle"></h2><div class="wklabel"><b id="wkNum"></b> <span id="wkPlan"></span></div></div><span class="prog" id="prog"></span></div>
+    <div class="dayhead"><h2 id="dayTitle"></h2><p class="daysub"><span id="wkNum"></span><b id="prog"></b></p></div>
     <div class="bar"><i id="progBar"></i></div>
     <div id="meals" style="display:flex;flex-direction:column;gap:10px"></div>
     <div class="macros" id="macros"></div>
@@ -332,21 +382,23 @@ textarea.copy{position:absolute;left:-9999px}
     <div class="shopfind">
       <div class="search small">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-        <input type="search" id="shopQ" placeholder="Cerca un prodotto da rimettere in lista" aria-label="Cerca nella spesa" autocomplete="off">
+        <input type="search" id="shopQ" placeholder="Cerca nella spesa" aria-label="Cerca nella spesa" autocomplete="off">
         <button id="shopQClear" type="button" aria-label="Cancella ricerca" hidden>×</button>
       </div>
       <div id="shopFindRes"></div>
     </div>
 
-    <div class="cat extra">
-      <h3>Fuori dieta</h3>
-      <form class="addrow" id="extraForm" autocomplete="off">
-        <input type="text" id="extraName" placeholder="Prodotto, es. detersivo" aria-label="Prodotto">
-        <input type="text" id="extraQty" placeholder="Quantità" aria-label="Quantità">
-        <button class="btn" type="submit">Aggiungi</button>
-      </form>
-      <div id="extraList"></div>
+    <div class="dayhead"><h2>Lista della spesa</h2><p class="daysub"><span id="shopSpan"></span></p></div>
+    <div class="shoptools">
+      <button class="tool" type="button" id="extraOpen" aria-expanded="false">+ Aggiungi prodotto</button>
+      <button class="tool" type="button" id="detAll" aria-pressed="false">Mostra dettagli</button>
     </div>
+    <form class="addrow" id="extraForm" autocomplete="off" hidden>
+      <input type="text" id="extraName" placeholder="Prodotto, es. detersivo" aria-label="Prodotto">
+      <input type="text" id="extraQty" placeholder="Quantità" aria-label="Quantità">
+      <button class="btn" type="submit">Aggiungi</button>
+    </form>
+    <div class="cat extra" id="extraBox" hidden><h3>Fuori dieta</h3><div id="extraList"></div></div>
 
     <div id="shopList" style="display:flex;flex-direction:column;gap:10px"></div>
 
@@ -362,32 +414,18 @@ textarea.copy{position:absolute;left:-9999px}
 
 <nav class="nav" id="bar" aria-label="Navigazione">
   <div class="navin">
-    <div class="shoponly">
-      <div class="grid14 dscroll" id="shopDays" aria-label="Giorni da comprare"></div>
-      <div class="seg" role="group" aria-label="Per chi fai la spesa" id="shopWho">
-        <button data-w="both">Entrambi</button><button data-w="andrea">Andrea</button><button data-w="silvia">Silvia</button>
-      </div>
-    </div>
-    <div class="dayonly">
-        <div class="dayrow">
-          <button class="chip arrow" id="wPrev" aria-label="Settimana precedente">‹</button>
-          <div class="days" id="days"></div>
-          <button class="chip arrow" id="wNext" aria-label="Settimana successiva">›</button>
-        </div>
-        <div class="whorow">
-          <div class="who" role="group" aria-label="Di chi è il piano">
-            <button data-p="andrea" id="who-andrea"><b>Andrea</b><span>2.100 kcal</span></button>
-            <button data-p="silvia" id="who-silvia"><b>Silvia</b><span>1.650 kcal</span></button>
-          </div>
-          <button class="chip" id="goToday">Oggi</button>
-        </div>
-      </div>
-    <div class="views" role="group" aria-label="Vista">
+    <div class="strip" id="days" role="group" aria-label="Giorno"></div>
+    <div class="strip" id="shopDays" role="group" aria-label="Giorni da comprare"></div>
+    <div class="lastrow">
+        <div class="views" role="group" aria-label="Vista">
       <button id="v-day" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Dieta</button>
       <button id="v-shop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>Spesa</button>
     </div>
+    <button class="today-btn" id="goToday" hidden>Oggi</button>
+    </div>
   </div>
 </nav>
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle"></dialog>
 <span class="toast" id="toast" role="status" aria-live="polite"></span>
 <div class="undo" id="undoBar" role="status" aria-live="polite"><span class="ut" id="undoTxt"></span><button type="button" id="undoBtn">Annulla</button></div>
 <script>
@@ -491,6 +529,58 @@ const PLAN=[[ // settimana 1
    [MINE,D('Tartare di salmone',[i('Salmone fresco',80)],'Salmone fresco abbattuto o già congelato, da mangiare crudo'),i('Carote',100)],[pan('a',90),olio(5.5)],[99,313,86,2420]),
 ]];
 const TARGET=[86,350,67,2350];
+
+return{PLAN,TARGET}})()},
+  {from:'2026-12-28',kcal:'2.100',label:'dieta di gennaio',...(()=>{
+const YOG=i('Yogurt alla frutta parz. scremato',1,'vasetto');
+const COL=[YOG,D('Toast, sottilette e prosciutto cotto',[i('Pancarrè',90),i('Sottilette',50),i('Prosciutto cotto',20)],'Anche senza tostarlo')];
+const BISC=[i('Biscotti secchi senza latte e uova',30)];
+const PARM=[i('Parmigiano',30)];
+const day=(mm,pr,me,ce,arco,tot)=>({meals:[['Colazione',COL],['Metà mattina',mm],['Pranzo',pr],['Merenda',me],['Cena',ce],['Spuntino serale',BISC],['Arco della giornata',arco],['Pasto aggiuntivo',PARM]],tot});
+const pan=(t,g)=>i(t==='a'?'Pane arabo':'Pane integrale',g);
+const olio=q=>i('Olio extra vergine di oliva',q,'cucchiaino');
+const VC='Verdure del piano, niente patate o legumi';
+const VELL=n=>i(n,200,'g','Fatta in casa o pronta, senza panna');
+const FESA=i('Fesa di tacchino arrosto',50);
+const PASS=D('Passato di verdure',[i('Misto di verdure cotte',200)],VC);
+const MINE=D('Minestrone',[i('Misto di verdure cotte',200)],VC);
+const LENT=D('Passato di lenticchie',[i('Lenticchie secche',100)],'Ammollo qualche ora, cottura e poi frullate');
+const TONNO=i("Tonno sott'olio",90,'g',"Scola bene l'olio");
+const INS=q=>i('Insalata mista',q,'g','Scegli tra insalate e ortaggi del piano, niente legumi');
+const LISCA='Pesata pulita: se intera aggiungi il 15% per la lisca';
+
+const PLAN=[[ // settimana 1
+ day([i('Melone invernale',200)],[D('Couscous con verdure',[i('Couscous',80),i('Misto di verdure cotte',160)],VC),i('Salmone affumicato',60)],[i('Pere',150)],
+   [VELL('Vellutata di zucca'),D('Tartare di carne cruda',[i('Vitello magro',150)],'Da mangiare cruda: chiedi un taglio per tartare')],[pan('a',90),olio(6)],[107,245,69,2031]),
+ day([i('Mandarini',100)],[D('Piadina, bresaola, parmigiano e rucola',[i('Piadina',120),i('Bresaola',40),i('Parmigiano',30),i('Rucola',40)],'Parmigiano a scaglie; piadina scaldata sulla piastra')],[i('Pere',150)],
+   [i('Orata',350,'g',LISCA),i('Indivia',100)],[pan('i',90),olio(6)],[148,228,105,2447]),
+ day([i('Banane',50)],[D('Pasta al burro delattosato',[i('Pasta di semola',110),i('Burro delattosato',15)]),i('Lattuga',100)],[YOG],
+   [D('Torta salata con spinaci e verdure',[i('Pane integrale',150),i('Misto di verdure cotte',600),i('Uova',2,'n'),i('Spinaci',200)],VC),i('Patate',150)],[pan('a',80),olio(8.5)],[108,381,98,2836]),
+ day([i('Kiwi',180)],[D('Riso al pomodoro',[i('Riso',110),i('Salsa di pomodoro',70)]),INS(200)],[i('Mele',100)],
+   [LENT,TONNO,i('Cipolle',100)],[pan('i',90),olio(6)],[103,318,70,2312]),
+ day([i('Mandaranci',100,'g','Clementine: non sostituirli con i mandarini')],[i('Manzo magro',300),i('Lattuga',100)],[FESA],
+   [D('Pasta con le verdure',[i('Pasta di semola',90),i('Misto di verdure cotte',90)],VC),i('Petto di pollo',150)],[pan('i',90),olio(6)],[165,227,72,2218]),
+ day([i('Mele',100)],[D('Gnocchi al pesto',[i('Gnocchi di patate',250),i('Basilico',0,'qb'),i('Parmigiano',15),i('Pinoli',10),i('Pecorino grattugiato',5)],'Pesto fatto in casa con basilico, parmigiano, pinoli e pecorino'),i('Rapa',200)],[YOG],
+   [PASS,i('Feta',110),i('Porri',200)],[pan('a',80),olio(6)],[93,277,95,2336]),
+ day([i('Arance',140,'g','A spicchi, non spremute')],[D('Pasta con le verdure',[i('Pasta di semola',110),i('Misto di verdure cotte',100)],VC),i('Mozzarella delattosata',90),i('Indivia',100)],[i('Pere',150)],
+   [PASS,i('Salmone fresco',350,'g','Fresco o surgelato, non affumicato né in scatola'),INS(100)],[pan('a',90),olio(6)],[146,273,116,2722]),
+],[ // settimana 2
+ day([i('Melone invernale',200)],[D('Couscous in insalata',[i('Couscous',80),i('Misto di verdure crude',160)],'Almeno 3 ortaggi diversi, niente patate o legumi'),D('Tartare di salmone',[i('Salmone fresco',80)],'Salmone fresco abbattuto o già congelato, da mangiare crudo')],[i('Pere',150)],
+   [VELL('Vellutata di asparagi'),i('Vitello magro',150)],[pan('a',90),olio(3.5)],[107,249,69,2043]),
+ day([i('Mandarini',100)],[D('Piadina, galbanino e verdure',[i('Piadina',120),i('Galbanino',50),i('Misto di verdure cotte',70)],'Piadina senza latte o lievito; verdure del piano')],[i('Pere',150)],
+   [i('Sogliola',350,'g',LISCA),i('Indivia',100)],[pan('i',90),olio(6)],[126,228,92,2241]),
+ day([i('Banane',50)],[D('Pasta al parmigiano',[i('Pasta di semola',120),i('Parmigiano grattugiato',15)]),i('Lattuga',100)],[YOG],
+   [D('Torta di verdura e ricotta',[i('Misto di verdure cotte',150),i('Ricotta di pecora',55),i('Uova',2,'n')],VC),i('Patate',150)],[pan('a',80),olio(6)],[94,296,83,2304]),
+ day([i('Kiwi',180)],[D('Riso al parmigiano',[i('Riso',100),i('Parmigiano grattugiato',15)]),INS(200)],[i('Mele',100)],
+   [LENT,TONNO,i('Carote',100)],[pan('i',90),olio(3.5)],[106,310,64,2238]),
+ day([i('Mandaranci',100,'g','Clementine: non sostituirli con i mandarini')],[i('Vitello magro',330),i('Lattuga',100)],[FESA],
+   [D('Pasta con le verdure',[i('Pasta di semola',90),i('Misto di verdure cotte',90)],VC),i('Coscia di pollo',110,'g',"Senza pelle; se la pesi con l'osso aggiungi il 30%")],[pan('i',90),olio(3.5)],[155,227,66,2122]),
+ day([i('Mele',100)],[D('Trofie al pesto',[i("Pasta all'uovo secca",250),i('Pesto alla genovese',30)]),i('Finocchi',200)],[YOG],
+   [MINE,i('Formaggio di capra',80),i('Bieta',200)],[pan('a',80),olio(6)],[107,380,88,2745]),
+ day([i('Arance',140,'g','A spicchi, non spremute')],[D('Pasta con i funghi',[i('Pasta di semola',110),i('Funghi',50)],'Funghi a fettine in padella, anche surgelati'),i('Primosale delattosato',90),i('Indivia',100)],[i('Pere',150)],
+   [MINE,i('Tonno fresco',350,'g','Fresco o surgelato, non in scatola'),i('Rapa',100)],[pan('a',90),olio(6)],[152,272,104,2627]),
+]];
+const TARGET=[86,304,60,2100];
 
 return{PLAN,TARGET}})()}]},
 
@@ -646,16 +736,71 @@ const PLAN=[[ // settimana 1
 ]];
 const TARGET=[80,228,46,1650];
 
+return{PLAN,TARGET}})()},
+  {from:'2026-12-28',kcal:'1.600',label:'dieta di gennaio',...(()=>{
+const SUCCO=i('Succo di frutta',150,'g','Senza zucchero aggiunto');
+const YOG=i('Yogurt alla frutta parz. scremato',1,'vasetto');
+const COL_T=[D('Toast, sottilette e prosciutto cotto',[i('Pancarrè',60),i('Sottilette',30),i('Prosciutto cotto',20)],'Anche senza tostarlo'),SUCCO];
+const COL_A=[YOG,i('Granola',50,'g','Senza frutta disidratata o cioccolato'),SUCCO];
+const COL_C=[YOG,i('Biscotti secchi senza latte e uova',50),SUCCO];
+const COL_B=[SUCCO,i('Pane bianco',50),i('Marmellata con fruttosio',3,'cucchiaino')];
+const CHOC=[i('Cioccolato fondente',20)];
+const PAND=[D('Pandoro',[i('Panettone',60)],"Nel piano il piatto è \"Pandoro\" e l'ingrediente è panettone")];
+const BISC=[i('Biscotti secchi',30,'g','Senza cioccolato, cacao, marmellata o burro')];
+const day=(col,mm,pr,me,ce,sp,arco,tot)=>({meals:[['Colazione',col],['Metà mattina',mm],['Pranzo',pr],['Merenda',me],['Cena',ce],['Spuntino serale',sp],['Arco della giornata',arco],['Pasto aggiuntivo',BISC]],tot});
+const pan=(t,g)=>i(t==='a'?'Pane arabo':'Pane integrale',g);
+const olio=q=>i('Olio extra vergine di oliva',q,'cucchiaino');
+const VC='Verdure del piano, niente patate o legumi';
+const PASS=D('Passato di verdure',[i('Misto di verdure cotte',200)],VC);
+const MINE=D('Minestrone',[i('Misto di verdure cotte',200)],VC);
+const TONNO=i("Tonno sott'olio",60,'g',"Scola bene l'olio");
+const ARA=i('Arance',140,'g','A spicchi, non spremute');
+const LISCA='Pesata pulita: se intera aggiungi il 15% per la lisca';
+const FUNGHI=D('Pasta integrale con i funghi',[i('Pasta integrale',80),i('Funghi',40)],'Funghi a fettine in padella, anche surgelati');
+
+const PLAN=[[ // settimana 1
+ day(COL_T,[i('Mandarini',50)],[D('Couscous con verdure',[i('Couscous',80),i('Misto di verdure cotte',160)],VC),i('Salmone affumicato',60),i('Rapa',200)],[i('Melone invernale',150)],
+   [i('Vellutata di zucca',90,'g','Fatta in casa o pronta, senza panna'),D('Tartare di carne cruda',[i('Vitello magro',100)],'Da mangiare cruda: chiedi un taglio per tartare'),i('Indivia',100)],CHOC,[pan('a',70),olio(3.5)],[78,230,45,1641]),
+ day(COL_A,[i('Mandorle',20)],[D('Piadina, bresaola, parmigiano e rucola',[i('Piadina',90),i('Bresaola',30),i('Parmigiano',20),i('Rucola',30)],'Parmigiano a scaglie; piadina scaldata sulla piastra')],[YOG],
+   [i('Orata',200,'g',LISCA),i('Finocchi',200)],CHOC,[pan('i',70),olio(2)],[93,202,77,1872]),
+ day(COL_C,[i('Mele',100)],[D('Polenta al pomodoro',[i('Polenta',100),i('Salsa di pomodoro',50)],'Farina di mais, circa 45 minuti di cottura'),i('Cicoria',200)],[i('Banane',50)],
+   [D('Torta salata con spinaci e verdure',[i('Pane integrale',100),i('Misto di verdure cotte',100),i('Uova',2,'n'),i('Spinaci',200)],VC),i('Patate',150)],CHOC,[pan('i',60),olio(3.5)],[63,330,46,1987]),
+ day(COL_T,[ARA],[D('Riso ai frutti di mare',[i('Riso',90),i('Frutti di mare',40)],'Cozze, vongole, calamari, anche surgelati'),i('Finocchi',200)],[i('Pere',100)],
+   [i('Ceci secchi',90,'g','Ammollo circa 8 ore, meglio in pentola a pressione'),TONNO,i('Rapa',100)],PAND,[pan('a',70),olio(2.5)],[77,295,45,1895]),
+ day(COL_T,[i('Melone invernale',150)],[i('Manzo magro',150),i('Carote',150)],[i('Ananas',140)],
+   [i('Hamburger vegetale',150,'g','Di soia, surgelato; massimo 8 g di carboidrati'),i('Insalata mista',100,'g','Scegli tra insalate e ortaggi del piano, niente legumi')],CHOC,[pan('i',60),olio(2)],[87,164,47,1422]),
+ day(COL_B,[i('Mandorle',20)],[D('Gnocchi al pomodoro',[i('Gnocchi di patate',150),i('Salsa di pomodoro',50)]),i('Carciofi',200)],[YOG],
+   [PASS,i('Feta',90),i('Cavolfiori',200)],PAND,[pan('a',70),olio(2)],[60,253,52,1718]),
+ day(COL_A,[i('Banane',50)],[FUNGHI,i('Mozzarella delattosata',60),i('Lattuga',100)],[i('Pere',100)],
+   [PASS,i('Salmone fresco',150,'g','Fresco o surgelato, non affumicato né in scatola'),i('Cipolle',100)],CHOC,[pan('i',60),olio(2)],[75,223,63,1756]),
+],[ // settimana 2
+ day(COL_T,[i('Mandarini',50)],[D('Couscous in insalata',[i('Couscous',80),i('Misto di verdure crude',160)],'Almeno 3 ortaggi diversi, niente patate o legumi'),D('Tartare di salmone',[i('Salmone fresco',80)],'Salmone fresco abbattuto o già congelato, da mangiare crudo'),i('Carote',150)],[i('Melone invernale',150)],
+   [i('Vellutata di asparagi',200,'g','Fatta in casa o pronta, senza panna'),i('Vitello magro',100),i('Pomodori',250)],CHOC,[pan('a',70),olio(3.5)],[81,249,58,1838]),
+ day(COL_A,[i('Mandorle',20)],[D('Piadina, galbanino e verdure',[i('Piadina',90),i('Galbanino',40),i('Misto di verdure cotte',50)],'Piadina senza latte o lievito; verdure del piano')],[YOG],
+   [i('Sogliola',200,'g',LISCA),i('Rapa',200)],CHOC,[pan('i',70),olio(2)],[79,207,72,1792]),
+ day(COL_C,[i('Mele',100)],[D('Polenta, pomodoro e parmigiano',[i('Polenta',90),i('Salsa di pomodoro',40),i('Parmigiano grattugiato',5)],'Farina di mais, circa 45 minuti di cottura'),i('Finocchi',200)],[i('Banane',50)],
+   [D('Torta di verdura e ricotta',[i('Misto di verdure cotte',100),i('Ricotta di pecora',50),i('Uova',2,'n')],VC),i('Patate',150)],CHOC,[pan('i',60),olio(3.5)],[54,270,51,1752]),
+ day(COL_T,[ARA],[D('Riso al parmigiano',[i('Riso',90),i('Parmigiano grattugiato',10)]),i('Carciofi',200)],[i('Pere',100)],
+   [i('Lenticchie secche',90,'g','Ammollo qualche ora, circa 50 minuti di cottura'),TONNO,i('Cicoria',100)],PAND,[pan('a',70),olio(2.5)],[80,299,43,1904]),
+ day(COL_T,[i('Melone invernale',150)],[i('Vitello magro',170),i('Carote',150)],[i('Ananas',140)],
+   [i('Cotoletta vegetale',120,'g','Di soia, surgelata; massimo 14 g di carboidrati'),i('Rapa',100)],CHOC,[pan('i',60),olio(2)],[78,171,48,1431]),
+ day(COL_B,[i('Mandorle',20)],[D('Trofie al pesto',[i("Pasta all'uovo secca",150),i('Pesto alla genovese',20)]),i('Cavolfiori',200)],[YOG],
+   [MINE,i('Formaggio di capra',80),i('Carciofi',200)],PAND,[pan('a',70),olio(2)],[77,321,57,2098]),
+ day(COL_A,[i('Banane',50)],[FUNGHI,i('Primosale delattosato',60),i('Lattuga',100)],[i('Pere',100)],
+   [MINE,i('Tonno fresco',170,'g','Fresco o surgelato, non in scatola'),i('Cipolle',100)],CHOC,[pan('i',60),olio(2)],[81,223,60,1751]),
+]];
+const TARGET=[68,229,46,1600];
+
 return{PLAN,TARGET}})()}]}
 };
 const allWeeks=p=>PEOPLE[p].phases.flatMap(ph=>ph.PLAN);
 const WHO=['andrea','silvia'];
 const mealCls=mn=>({'Colazione':'m-col','Metà mattina':'m-snack','Merenda':'m-snack','Spuntino serale':'m-snack','Pranzo':'m-pranzo','Cena':'m-cena'})[mn]||'m-other';
 const DAYS=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
-const CATS={Primi:['Lenticchie secche','Fagioli secchi','Pasta di semola','Pasta integrale','Pastina','Riso','Couscous','Farro','Gnocchi di patate','Tortellini freschi','Ceci secchi','Misto legumi secchi','Vellutata di zucca','Vellutata di asparagi'],
- 'Carne, pesce, uova e formaggi':['Petto di pollo','Coscia di pollo','Hamburger di pollo','Fesa di tacchino arrosto','Manzo magro','Vitello magro','Orata','Sogliola','Salmone fresco','Tonno fresco',"Tonno sott'olio",'Tonno al naturale','Frutti di mare','Uova','Feta','Parmigiano','Parmigiano grattugiato','Stracchino delattosato','Scamorza delattosata','Gamberi','Merluzzo o Nasello','Prosciutto cotto','Salmone affumicato','Sottilette','Bresaola','Platessa','Scamorza','Pecorino grattugiato','Seppie','Dentice','Mozzarella delattosata','Formaggio cremoso delattosato','Hamburger vegetale','Cotoletta vegetale'],
- 'Verdure':['Bieta','Carote','Cetrioli','Cipolle','Fagiolini','Finocchi','Funghi','Indivia','Insalata mista','Lattuga','Misto di verdure cotte','Misto di verdure crude','Patate','Peperoni','Piselli freschi','Rapa','Zucchine','Cavolini di Bruxelles','Cicoria','Verza','Rucola','Spinaci','Fagioli freschi','Carciofi','Pomodori','Porri','Aglio'],
- 'Frutta e frutta secca':['Ananas','Banane','Cachi','Fichi','Kiwi','Mandorle','Mele','Melone estivo','Melone invernale','Noci secche','Pere','Prugne','Uva','Avocado','Pinoli']};
+const CATS={Primi:['Lenticchie secche','Fagioli secchi','Pasta di semola','Pasta integrale','Pastina','Riso','Couscous','Farro','Gnocchi di patate','Tortellini freschi','Ceci secchi','Misto legumi secchi','Polenta',"Pasta all'uovo secca",'Vellutata di zucca','Vellutata di asparagi'],
+ 'Carne, pesce, uova e formaggi':['Petto di pollo','Coscia di pollo','Hamburger di pollo','Fesa di tacchino arrosto','Manzo magro','Vitello magro','Orata','Sogliola','Salmone fresco','Tonno fresco',"Tonno sott'olio",'Tonno al naturale','Frutti di mare','Uova','Feta','Parmigiano','Parmigiano grattugiato','Stracchino delattosato','Scamorza delattosata','Gamberi','Merluzzo o Nasello','Prosciutto cotto','Salmone affumicato','Sottilette','Bresaola','Platessa','Scamorza','Pecorino grattugiato','Seppie','Dentice','Mozzarella delattosata','Formaggio cremoso delattosato','Hamburger vegetale','Cotoletta vegetale','Galbanino','Primosale delattosato','Ricotta di pecora','Formaggio di capra'],
+ 'Verdure':['Bieta','Carote','Cetrioli','Cipolle','Fagiolini','Finocchi','Funghi','Indivia','Insalata mista','Lattuga','Misto di verdure cotte','Misto di verdure crude','Patate','Peperoni','Piselli freschi','Rapa','Zucchine','Cavolini di Bruxelles','Cicoria','Verza','Rucola','Spinaci','Fagioli freschi','Carciofi','Pomodori','Porri','Aglio','Cavolfiori'],
+ 'Frutta e frutta secca':['Ananas','Banane','Cachi','Fichi','Kiwi','Mandorle','Mele','Melone estivo','Melone invernale','Noci secche','Pere','Prugne','Uva','Avocado','Pinoli','Mandarini','Mandaranci','Arance']};
 // reparto anche per prodotti che non sono nella dieta (es. sostituzioni): parole chiave a inizio parola
 const CAT_KW=[
  ['Verdure',['zucchin','carot','melanzan','peperon','pomodor','insalat','lattug','spinac','biet','cavol','verz','broccol','finocch','cetriol','fagiolin','asparag','carciof','fung','champignon','cipoll','porr','sedan','rucol','radicch','zucca','patat','verdur','indivia','rapa','cime','scarol','valerian','ravanell','barbabietol','cavolfior','germogl','minestron','aglio']],
@@ -674,8 +819,8 @@ const catOf=n=>{const c=Object.keys(CATS).find(c=>CATS[c].includes(n));if(c)retu
   return best||'Dispensa e altro'};
 const CAT_ORDER=['Sostituzioni',...Object.keys(CATS),'Dispensa e altro'];
 // nome nella spesa: per i piatti pronti o particolari si compra l'ingrediente giusto (modificabile qui)
-const SHOP_AS={'Vellutata di zucca':'Zucca','Vellutata di asparagi':'Asparagi','Tartare di salmone|Salmone fresco':'Salmone per tartare'};
-CATS['Verdure'].push('Zucca','Asparagi');CATS['Carne, pesce, uova e formaggi'].push('Salmone per tartare');
+const SHOP_AS={'Vellutata di zucca':'Zucca','Vellutata di asparagi':'Asparagi','Tartare di salmone|Salmone fresco':'Salmone per tartare','Tartare di carne cruda|Vitello magro':'Vitello per tartare'};
+CATS['Verdure'].push('Zucca','Asparagi');CATS['Carne, pesce, uova e formaggi'].push('Salmone per tartare','Vitello per tartare');
 const shopName=(g,it)=>SHOP_AS[(it.ings?it.n+'|':'')+g.n]||g.n;
 const MEAL_SHORT={'Colazione':'colazione','Metà mattina':'metà mattina','Pranzo':'pranzo','Merenda':'merenda','Cena':'cena','Spuntino serale':'spuntino','Arco della giornata':'in giornata','Pasto aggiuntivo':'pasto extra'};
 
@@ -737,7 +882,9 @@ let extras=S.get('casa.extras',[]);
 let subs=S.get('casa.subs',{});
 let gsubs=S.get('casa.gsubs',{});
 const gsubFor=(p,n)=>(gsubs[p]||{})[n]||null;
-let editing=null,draft=null,focusIdx=null;
+// sostituzione di un solo giorno: vale solo se riguarda ancora quell'alimento. Quelle salvate prima del cambio dieta
+// non hanno il nome (f) e dal 28/12/2026 indicherebbero un altro alimento, quindi si ignorano
+const daySub=(sd,ds,id,n)=>{const x=sd[id];return x&&(x.f?x.f===n:ds<'2026-12-28')?x:null};
 const subItems=s=>s.items||[{n:s.n,q:s.q}];
 // risolve una sostituzione (anche con più prodotti) in nomi e quantità
 function resolveSub(s,g){
@@ -775,81 +922,131 @@ const clampAbs=(p,a)=>Math.min(Math.max(a,0),maxWeek(p)*7-1);
 const absDate=(p,a)=>addD(pd(starts[p]),a);
 let cur=clampAbs(who,todayAbs(who));
 
+// striscia dei giorni: una riga sola che scorre su tutte le settimane
+let daysKey='',daysCur=null;
+function renderDays(tA){
+  const el=$('days'),key=who+tA;
+  if(daysKey!==key){daysKey=key;daysCur=null;
+    el.innerHTML=Array.from({length:maxWeek(who)*7},(_,idx)=>{const dt=absDate(who,idx),k=(dt.getDay()+6)%7;
+      return `<button data-i="${idx}" class="${idx===tA?'today':''}${k===0?' mon':''}" aria-label="${DAYS[k]} ${dt.toLocaleDateString('it-IT',{day:'numeric',month:'long'})}"><b>${idx===tA?'Oggi':DAYS[k].slice(0,3)}</b><span>${short(dt)}</span></button>`}).join('')}
+  [...el.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+  if(daysCur!==cur&&el.offsetParent){const b=el.children[cur],smooth=daysCur!=null&&Math.abs(cur-daysCur)<15;daysCur=cur;
+    if(b)el.scrollTo({left:b.offsetLeft-(el.clientWidth-b.offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
+}
+// trascinamento col mouse (col dito scorre da sola); il tocco dopo un trascinamento non seleziona
+function dragScroll(el){let x0=0,s0=0,down=false,moved=false;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4){moved=true;el.classList.add('drag')}if(moved)el.scrollLeft=s0-dx});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;el.classList.remove('drag')});
+  el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
+const CHEV='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let mealOpen={}; // pasti aperti o chiusi a mano, per persona e giorno
 function renderDay(){
   const P=PEOPLE[who],wk=Math.floor(cur/7),tA=todayAbs(who),pa=planAt(who,absDate(who,cur)),w=Math.floor(pa.idx/7),d=pa.idx%7;
   document.body.classList.toggle('silvia',who==='silvia');
   WHO.forEach(p=>$('who-'+p).setAttribute('aria-pressed',p===who));
   $('startWho').textContent=P.name;$('startDate').textContent=pd(pa.ph.from).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('wkNum').textContent=`Settimana ${pa.week+1} di ${WEEKS}`;
-  $('wkPlan').textContent=`piano: settimana ${w+1}${P.phases.length>1?' · '+pa.ph.label:''}`;
-  WHO.forEach(p=>{$('who-'+p).querySelector('span').innerHTML=phaseAt(p,absDate(who,cur)).kcal+'<small> kcal</small>'});
-  $('wPrev').disabled=wk===0;$('wNext').disabled=wk>=maxWeek(who)-1;
-  $('days').innerHTML=DAYS.map((n,k)=>{const idx=wk*7+k,dt=absDate(who,idx);
-    return `<button data-i="${idx}" aria-pressed="${idx===cur}" class="${idx===tA?'today':''}"><b>${n.slice(0,3)}</b><span>${short(dt)}</span></button>`}).join('');
+  WHO.forEach(p=>{$('who-'+p).querySelector('span').textContent=phaseAt(p,absDate(who,cur)).kcal+' kcal'});
+  $('goToday').hidden=cur===tA||tA<0;
+  renderDays(tA);
   const bn=$('banner');
   const nextPh=P.phases.find(x=>pd(x.from)>absDate(who,cur));
   const fmtD=s=>pd(s).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   if(tA<0){bn.hidden=false;bn.textContent=`Il piano di ${P.name} parte ${fmtD(starts[who])}. Intanto puoi consultarlo e fare la spesa.`}
-  else if(nextPh&&dayDiff(pd(nextPh.from),absDate(who,cur))<=14){bn.hidden=false;bn.textContent=`Da ${fmtD(nextPh.from)} ${P.name} passa alla ${nextPh.label} (${nextPh.kcal} kcal). La spesa tiene già conto del cambio.`}
-  else if(P.phases.length>1&&pa.ph!==P.phases[0]&&pa.week<2){bn.hidden=false;bn.textContent=`${pa.ph.label[0].toUpperCase()+pa.ph.label.slice(1)} dal ${short(pd(pa.ph.from))}: ${pa.ph.kcal} kcal, ciclo di 2 settimane per 16 settimane.`}
+  else if(nextPh&&dayDiff(pd(nextPh.from),absDate(who,cur))<=14){bn.hidden=false;bn.textContent=`Da ${fmtD(nextPh.from)}: ${nextPh.label}, ${nextPh.kcal} kcal.`}
+  else if(P.phases.length>1&&pa.ph!==P.phases[0]&&pa.week<2){bn.hidden=false;bn.textContent=`${pa.ph.label[0].toUpperCase()+pa.ph.label.slice(1)} iniziata il ${short(pd(pa.ph.from))}: ${pa.ph.kcal} kcal.`}
   else bn.hidden=true;
   const dt=absDate(who,cur),key=iso(dt),plan=pa.day,ck=(checks[who]||{})[key]||{};
   $('dayTitle').textContent=`${DAYS[d]} ${dt.toLocaleDateString('it-IT',{day:'numeric',month:'long'})}`;
   let tot=0,done=0;
   const sd=((subs[who]||{})[key])||{};
-  const eff=(id,n)=>sd[id]||gsubFor(who,n);
-  const subTxt=(id,g)=>{const s=eff(id,g.n);return s?`<span class="subnote">${sd[id]?'al posto':'sempre al posto'}: ${resolveSub(s,g).map(r=>`${esc(r.name)} ${esc(r.disp)}`).join(' + ')}</span>`:''};
-  const sbtn=(id,n)=>`<button class="sb${eff(id,n)?' has':''}" type="button" data-sub="${id}" data-food="${esc(n)}" title="Sostituisci ${n}" aria-label="Sostituisci ${n}">⇄</button>`;
-  const editor=(id,g)=>{if(editing!==id||!draft)return '';const multi=draft.length>1;
-    const rows=draft.map((r,i)=>`<input type="text" id="subN${i}" data-i="${i}" data-f="n" placeholder="${i?'Altro prodotto…':'Al posto di '+esc(g.n)+' mangio…'}" value="${esc(r.n)}" aria-label="Alimento sostitutivo ${i+1}"><input type="text" id="subQ${i}" data-i="${i}" data-f="q" placeholder="${multi?'auto':fq(g)}" value="${esc(r.q)}" aria-label="Quantità ${i+1}"><button class="del${multi?'':' ghostdel'}" type="button" data-rmrow="${i}" aria-label="Togli questo prodotto">×</button>`).join('');
-    return `<form class="subform" data-form="${id}" autocomplete="off">${rows}<div class="acts"><button class="minor" type="button" data-addrow="1">+ Aggiungi un altro prodotto</button></div>${multi?`<div class="shint">Se lasci vuote le quantità, ${fq(g)} vengono divisi in parti uguali.</div>`:''}${!sd[id]&&gsubFor(who,g.n)?`<div class="shint">È sostituito in tutti i giorni dalla ricerca: quello che salvi qui vale solo per questo giorno.</div>`:''}<div class="acts"><button class="btn" type="submit">Salva</button>${sd[id]?'<button class="btn ghost" type="button" data-unsub="1">Togli sostituzione</button>':''}<button class="minor" type="button" data-cancel="1">Annulla</button></div></form>`};
+  const eff=(id,n)=>daySub(sd,key,id,n)||gsubFor(who,n);
+  const subTxt=(id,g)=>{const s=eff(id,g.n);return s?`<span class="subnote">${daySub(sd,key,id,g.n)?(cur===tA?'Solo oggi':'Solo questo giorno'):'Sempre'}: ${resolveSub(s,g).map(r=>`${esc(r.name)} ${esc(r.disp)}`).join(' + ')}</span>`:''};
+  const sbtn=(id,g)=>`<button class="sb${eff(id,g.n)?' has':''}" type="button" data-sub="${id}" aria-label="Cambia ${esc(g.n)}">Cambia</button>`;
   $('meals').innerHTML=plan.meals.map(([mn,items],mi)=>{
     const rows=items.map((it,ii)=>{const id=mi+'.'+ii,on=!!ck[id];tot++;if(on)done++;
       const cid='ck'+id.replace(/\./g,'_');
       const tip=it.tip?`<span class="tip">${it.tip}</span>`:'';
       if(it.ings){
         const ings=it.ings.map((g,gi)=>{const gid=id+'.'+gi;
-          return `<div class="ingl${eff(gid,g.n)?' subbed':''}"><span class="in"><span class="orig">${g.n}</span>${subTxt(gid,g)}</span><i>${fq(g)}</i>${sbtn(gid,g.n)}</div>${editor(gid,g)}`}).join('');
-        return `<div class="row${on?' on':''}"><div class="item"><input type="checkbox" id="${cid}" data-k="${id}" ${on?'checked':''}><label for="${cid}" class="nm">${it.n}${tip}</label><span></span><span></span></div>${ings}</div>`}
-      return `<div class="row${on?' on':''}"><div class="item${eff(id,it.n)?' subbed':''}"><input type="checkbox" id="${cid}" data-k="${id}" ${on?'checked':''}><label for="${cid}" class="nm"><span class="orig">${it.n}</span>${subTxt(id,it)}${tip}</label><span class="q">${fq(it)}</span>${sbtn(id,it.n)}</div>${editor(id,it)}</div>`}).join('');
+          return `<div class="ingl${eff(gid,g.n)?' subbed':''}"><span class="in"><span class="orig">${g.n}</span>${subTxt(gid,g)}</span><i>${fq(g)}</i>${sbtn(gid,g)}</div>`}).join('');
+        return `<div class="row${on?' on':''}" data-row="${cid}"><div class="item"><input type="checkbox" id="${cid}" data-k="${id}" ${on?'checked':''}><label for="${cid}" class="nm">${it.n}${tip}</label><span></span><span></span></div>${ings}</div>`}
+      return `<div class="row${on?' on':''}" data-row="${cid}"><div class="item${eff(id,it.n)?' subbed':''}"><input type="checkbox" id="${cid}" data-k="${id}" ${on?'checked':''}><label for="${cid}" class="nm"><span class="orig">${it.n}</span>${subTxt(id,it)}${tip}</label><span class="q">${fq(it)}</span>${sbtn(id,it)}</div></div>`}).join('');
     const md=items.filter((_,ii)=>ck[mi+'.'+ii]).length;
-    return `<div class="meal ${mealCls(mn)}"><h3>${mn}<em>${md}/${items.length}</em></h3>${rows}</div>`}).join('');
-  if(editing&&focusIdx!=null){const f=$('subN'+focusIdx);if(f)f.focus({preventScroll:true});focusIdx=null}
-  $('prog').textContent=`${done}/${tot} fatti`;
+    const full=md===items.length,mk=who+key+mi,open=mk in mealOpen?mealOpen[mk]:!full;
+    return `<div class="meal ${mealCls(mn)}${full?' full':''}"><h3><button class="mh" type="button" data-meal="${mk}" aria-expanded="${open}">${mn}<em>${full?'✓ Fatto':md+' di '+items.length}</em>${CHEV}</button></h3>${open?rows:''}</div>`}).join('');
+  $('prog').textContent=`${done} di ${tot} fatti`;
   $('progBar').style.width=(tot?done/tot*100:0)+'%';
   const L=['Proteine','Carboidrati','Grassi','Kcal'];
   $('macros').innerHTML=plan.tot.map((v,k)=>`<div><small>${L[k]}</small><b>${v.toLocaleString('it-IT')}${k<3?' g':''}</b><span>obiettivo medio ${pa.ph.TARGET[k].toLocaleString('it-IT')}</span></div>`).join('');
 }
-document.querySelectorAll('.who button').forEach(b=>b.onclick=()=>{const d=absDate(who,cur);who=b.dataset.p;S.set('casa.who',who);cur=clampAbs(who,dayDiff(d,pd(starts[who])));editing=null;draft=null;renderDay()});
-$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;renderDay()}});
-$('wPrev').onclick=()=>{cur=Math.max(0,cur-7);renderDay()};
-$('wNext').onclick=()=>{cur=clampAbs(who,cur+7);renderDay()};
+WHO.forEach(p=>$('who-'+p).onclick=()=>{const d=absDate(who,cur);who=p;S.set('casa.who',who);cur=clampAbs(who,dayDiff(d,pd(starts[who])));if($('q').value){$('q').value='';renderSearch()}else renderDay()});
+dragScroll($('days'));
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;renderDay();window.scrollTo({top:0})}});
 $('goToday').onclick=()=>{cur=clampAbs(who,todayAbs(who));renderDay();window.scrollTo({top:0})};
 $('meals').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const key=iso(absDate(who,cur));
   checks[who]=checks[who]||{};const ck=checks[who][key]=checks[who][key]||{};
-  if(e.target.checked)ck[k]=1;else delete ck[k];S.set('casa.checks',checks);
+  if(e.target.checked){ck[k]=1;delete mealOpen[who+key+k.split('.')[0]]}else{delete ck[k];mealOpen[who+key+k.split('.')[0]]=true}S.set('casa.checks',checks);
   const y=window.scrollY;renderDay();window.scrollTo(0,y)});
 function setSub(id,val){const key=iso(absDate(who,cur));subs[who]=subs[who]||{};const day=subs[who][key]=subs[who][key]||{};
   if(val)day[id]=val;else delete day[id];if(!Object.keys(day).length)delete subs[who][key];S.set('casa.subs',subs)}
-$('meals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.sub){if(editing===d.sub){editing=null;draft=null}else{editing=d.sub;const cur0=((subs[who]||{})[iso(absDate(who,cur))]||{})[d.sub]||gsubFor(who,d.food);
-    draft=cur0?subItems(cur0).map(r=>({n:r.n||'',q:r.q||''})):[{n:'',q:''}];focusIdx=0}}
-  else if(d.cancel){editing=null;draft=null}
-  else if(d.unsub){setSub(b.closest('form').dataset.form,null);editing=null;draft=null}
-  else if(d.addrow){draft.push({n:'',q:''});focusIdx=draft.length-1}
-  else if(d.rmrow!=null&&draft&&draft.length>1){draft.splice(+d.rmrow,1)}
-  else return;
-  e.preventDefault();keepScroll(renderDay)});
-$('meals').addEventListener('input',e=>{const d=e.target.dataset;if(!draft||!d.f)return;const r=draft[+d.i];if(r)r[d.f]=e.target.value});
-$('meals').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.form;
-  const items=(draft||[]).map(r=>({n:r.n.trim(),q:r.q.trim()})).filter(r=>r.n);
-  setSub(id,items.length?{items}:null);editing=null;draft=null;keepScroll(renderDay)});
+$('meals').addEventListener('click',e=>{const b=e.target.closest('button');
+  if(b){const d=b.dataset;
+    if(d.sub){const [mi,ii,gi]=d.sub.split('.').map(Number),it=planAt(who,absDate(who,cur)).day.meals[mi][1][ii];openSheet(gi>=0?it.ings[gi]:it,d.sub)}
+    else if(d.meal){mealOpen[d.meal]=b.getAttribute('aria-expanded')!=='true';keepScroll(renderDay)}
+    return}
+  // tutta la riga vale come casella
+  if(e.target.closest('input,label'))return;const r=e.target.closest('[data-row]');if(r)$(r.dataset.row).click()});
+
+// pannello "Cambia": solo per il giorno che stai guardando (id) o per tutti i giorni; dalla ricerca (id nullo) solo tutti i giorni
+let sheet=null;
+const hasFood=(p,n)=>planFoods(p).has(n);
+const planFoods=p=>{const f=new Set(),ph=PEOPLE[p].phases;ph.forEach((x,j)=>{if(!ph[j+1]||pd(ph[j+1].from)>today0())x.PLAN.flat().forEach(d=>d.meals.forEach(([,its])=>its.forEach(it=>(it.ings||[it]).forEach(g=>f.add(g.n)))))});return f};
+function openSheet(g,id){
+  const ds=iso(absDate(who,cur)),day=id?daySub((subs[who]||{})[ds]||{},ds,id,g.n):null,ps=WHO.filter(p=>hasFood(p,g.n)),all=id?gsubFor(who,g.n):ps.map(p=>gsubFor(p,g.n)).find(Boolean);
+  const src=day||all;
+  sheet={g,id,ds,day:!!day,scope:id&&!(all&&!day)?'day':'all',ps,sel:new Set(id?[who]:ps),draft:src?subItems(src).map(r=>({n:r.n||'',q:r.q||''})):[{n:'',q:''}],err:''};
+  renderSheet();const el=$('sheet');if(!el.open)el.showModal();$('shN0').focus()}
+function closeSheet(){sheet=null;if($('sheet').open)$('sheet').close()}
+function renderSheet(focus){const x=sheet,g=x.g,multi=x.draft.length>1,isT=x.ds===iso(today0()),dl=isT?'Solo oggi':'Solo '+DAYS[(pd(x.ds).getDay()+6)%7].toLowerCase()+' '+short(pd(x.ds));
+  const active=x.scope==='day'?x.day:[...x.sel].some(p=>gsubFor(p,g.n));
+  $('sheet').innerHTML=`<form autocomplete="off"><h2 id="shTitle">Al posto di ${esc(g.n)}${x.id?`<small>Nel piano: ${fq(g)}</small>`:''}</h2>
+    <div><p class="lb">Cosa mangi</p>${x.draft.map((r,i)=>`<div class="shrow${multi?'':' one'}"><input type="text" id="shN${i}" data-i="${i}" data-f="n" placeholder="${i?'Altro prodotto':'Es. Zucchine'}" value="${esc(r.n)}" aria-label="Prodotto ${i+1}"><input type="text" data-i="${i}" data-f="q" placeholder="${multi?'auto':x.id&&x.scope==='day'?fq(g):'auto'}" value="${esc(r.q)}" aria-label="Quantità ${i+1}">${multi?`<button class="del" type="button" data-rm="${i}" aria-label="Togli prodotto ${i+1}">×</button>`:''}</div>`).join('')}
+    <button class="link" type="button" data-add="1">+ Aggiungi un altro prodotto</button></div>
+    ${x.id?`<div><p class="lb">Per quando</p><div class="pick"><button type="button" data-sc="day" aria-pressed="${x.scope==='day'}">${dl}</button><button type="button" data-sc="all" aria-pressed="${x.scope==='all'}">Tutti i giorni</button></div></div>`:''}
+    ${x.scope==='all'&&x.ps.length>1?`<div><p class="lb">Nella dieta di</p><div class="pick">${x.ps.map(p=>`<button type="button" data-pp="${p}" aria-pressed="${x.sel.has(p)}">${PEOPLE[p].name}</button>`).join('')}</div></div>`:''}
+    <p class="hintx">Se lasci vuota la quantità vale quella del piano${multi?', divisa in parti uguali':''}.</p>
+    <p class="err" role="alert">${x.err}</p>
+    <div class="shacts"><button class="btn ghost" type="button" data-close="1">Annulla</button><button class="btn" type="submit">Salva</button>${active?`<button class="btn ghost wide" type="button" data-un="1">Torna a ${esc(g.n)}</button>`:''}</div></form>`;
+  if(focus!=null)$('shN'+focus).focus()}
+$('sheet').addEventListener('input',e=>{const d=e.target.dataset;if(sheet&&d.f)sheet.draft[+d.i][d.f]=e.target.value});
+$('sheet').addEventListener('close',()=>{sheet=null});
+const afterSheet=()=>{closeSheet();keepScroll(document.body.dataset.view==='search'?renderSearch:renderDay)};
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')){closeSheet();return}
+  const b=e.target.closest('button');if(!b||b.type==='submit'||!sheet)return;const d=b.dataset,x=sheet;x.err='';
+  if(d.close){closeSheet();return}
+  if(d.un){if(x.scope==='day')setSub(x.id,null);else{x.sel.forEach(p=>{if(gsubs[p])delete gsubs[p][x.g.n]});S.set('casa.gsubs',gsubs)}afterSheet();return}
+  if(d.add){x.draft.push({n:'',q:''});renderSheet(x.draft.length-1);return}
+  if(d.rm)x.draft.splice(+d.rm,1);
+  else if(d.sc)x.scope=d.sc;
+  else if(d.pp)x.sel.has(d.pp)?x.sel.delete(d.pp):x.sel.add(d.pp);
+  renderSheet()});
+$('sheet').addEventListener('submit',e=>{e.preventDefault();const x=sheet,items=x.draft.map(r=>({n:r.n.trim(),q:r.q.trim()})).filter(r=>r.n);
+  if(!items.length){x.err='Scrivi cosa mangi al suo posto.';renderSheet(0);return}
+  if(x.scope==='all'&&!x.sel.size){x.err='Scegli almeno una persona.';renderSheet();return}
+  if(x.scope==='day')setSub(x.id,{f:x.g.n,items});
+  else{x.sel.forEach(p=>{gsubs[p]=gsubs[p]||{};gsubs[p][x.g.n]={items:items.map(r=>({...r}))}});S.set('casa.gsubs',gsubs);
+    if(x.id&&x.day)setSub(x.id,null)}
+  afterSheet()});
 
 // spesa
-const gridStart=()=>{const t=today0();return addD(t,-((t.getDay()+6)%7))};
-const gridDates=()=>Array.from({length:14},(_,k)=>iso(addD(gridStart(),k)));
+// la spesa parte sempre da oggi: i giorni passati non compaiono e non contano
+const gridDates=()=>range(today0(),14);
 const range=(from,n)=>Array.from({length:n},(_,k)=>iso(addD(from,k)));
-if(!Array.isArray(shopDates))shopDates=range(today0(),7);
+// ogni nuovo giorno la scelta riparte da oggi per 7 giorni; nello stesso giorno resta quella che hai fatto
+function freshShopDates(){const t=iso(today0());if(Array.isArray(shopDates)&&S.get('casa.shopDay',null)===t)return;
+  shopDates=range(today0(),7);S.set('casa.shopDates',shopDates);S.set('casa.shopDay',t);const el=$('shopDays');if(el)el.scrollLeft=0}
 const people=()=>shopWho==='both'?WHO:[shopWho];
 let ALLFOODS=null;
 function canonFood(n){
@@ -878,7 +1075,7 @@ function aggregate(){
     const plan=planAt(p,dt).day,sd=((subs[p]||{})[ds])||{};
     plan.meals.forEach(([mn,items],mi)=>items.forEach((it,ii)=>{const id=mi+'.'+ii;
       (it.ings?it.ings.map((g,gi)=>[g,id+'.'+gi]):[[it,id]]).forEach(([g,gid])=>{
-        const s=sd[gid]||gsubFor(p,g.n),sn=shopName(g,it);
+        const s=daySub(sd,ds,gid,g.n)||gsubFor(p,g.n),sn=shopName(g,it);
         const ctx={meal:mn,dish:it.ings?it.n:(sn!==g.n?g.n:null)};
         if(!s){add(sn,g.u,p,ds,g.q,null,ctx);return}
         resolveSub(s,g).forEach(r=>{
@@ -913,8 +1110,8 @@ function lineQty(o,q=o.q){
   return parts.concat(ex).join(' + ')}
 function renderExtras(){
   const todo=extras.filter(x=>!x.on);
-  $('extraList').innerHTML=todo.length?todo.map(x=>`<label class="item"><input type="checkbox" data-x="${x.id}"><div class="nm">${esc(x.n)}</div><span class="q">${esc(x.q||'')}</span><button class="del" type="button" data-del="${x.id}" aria-label="Elimina ${esc(x.n)}">×</button></label>`).join('')
-    :'<div class="hint">Aggiungi qui quello che serve in casa oltre alla dieta: detersivi, acqua, caffè, cose per gli ospiti.</div>';
+  $('extraBox').hidden=!todo.length;
+  $('extraList').innerHTML=todo.map(x=>`<label class="item"><input type="checkbox" data-x="${x.id}"><div class="nm">${esc(x.n)}</div><span class="q">${esc(x.q||'')}</span><button class="del" type="button" data-del="${x.id}" aria-label="Elimina ${esc(x.n)}">×</button></label>`).join('');
 }
 // quando un prodotto è "preso" ricordiamo fino a che giorno della dieta copre
 const takenInfo=k=>{const v=shopChk[k];return v&&typeof v==='object'?v:null};
@@ -931,17 +1128,25 @@ function renderTaken(items){
     other.map(nm=>`<div class="trow"><span class="nm">${esc(keyName(nm))}<small>non serve per i giorni scelti</small></span><span class="q"></span><span></span><button class="back" data-back="${esc(nm)}">Rimetti</button></div>`).join('')+
     ex.map(x=>`<div class="trow"><span class="nm">${esc(x.n)}<span class="tag">fuori dieta</span></span><span class="q">${esc(x.q||'')}</span><button class="del" data-del="${x.id}" aria-label="Elimina ${esc(x.n)}">×</button><button class="back" data-xback="${x.id}">Rimetti</button></div>`).join('');
 }
+let detOpen=new Set(),detAll=S.get('casa.detAll',false);
+function spanTxt(){const d=selDates(),n=d.length;if(!n)return 'Nessun giorno scelto: toccane uno in basso';
+  const nm=ds=>ds===iso(today0())?'oggi':dayLbl(ds).toLowerCase();
+  if(n===1)return 'Per '+nm(d[0]);
+  const row=dayDiff(pd(d[n-1]),pd(d[0]))===n-1;
+  return row?`Per ${n} giorni: da ${nm(d[0])} a ${nm(d[n-1])}`:`Per ${n} giorni: ${d.map(nm).join(', ')}`}
 function renderShop(){
+  freshShopDates();$('shopSpan').textContent=spanTxt();
+  $('detAll').textContent=detAll?'Nascondi dettagli':'Mostra dettagli';$('detAll').setAttribute('aria-pressed',detAll);
   document.querySelectorAll('#shopWho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===shopWho));
   const t=iso(today0());
-  const sdEl=$('shopDays'),keepX=sdEl.scrollLeft,first=!sdEl.dataset.ready;
-  $('shopDays').innerHTML=gridDates().map(ds=>{const dt=pd(ds);
-    return `<button class="chip${ds===t?' today':''}" data-d="${ds}" aria-pressed="${shopDates.includes(ds)}"><b>${DAYS[(dt.getDay()+6)%7].slice(0,3)}</b><span>${short(dt)}</span></button>`}).join('');
-  if(first&&sdEl.offsetParent){sdEl.dataset.ready='1';requestAnimationFrame(()=>{const t=sdEl.querySelector('.today');sdEl.scrollLeft=t?t.offsetLeft-sdEl.offsetLeft:0})}else sdEl.scrollLeft=keepX;
+  const sdEl=$('shopDays'),keepX=sdEl.scrollLeft;
+  sdEl.innerHTML=gridDates().map(ds=>{const dt=pd(ds),k=(dt.getDay()+6)%7;
+    return `<button class="${ds===t?'today':''}${k===0?' mon':''}" data-d="${ds}" aria-pressed="${shopDates.includes(ds)}" aria-label="${DAYS[k]} ${dt.toLocaleDateString('it-IT',{day:'numeric',month:'long'})}"><b>${ds===t?'Oggi':DAYS[k].slice(0,3)}</b><span>${short(dt)}</span></button>`}).join('');
+  sdEl.scrollLeft=keepX;
   renderExtras();
   const all=aggregate();lastAgg=new Map(all.map(o=>[o.key,o]));renderTaken(all);renderShopFind();
   const items=all.filter(o=>!shopChk[o.key]);
-  if(!all.length){$('shopList').innerHTML='<div class="empty">Seleziona uno o più giorni qui sopra per vedere cosa comprare per la dieta.</div>';return}
+  if(!all.length){$('shopList').innerHTML='<div class="empty">Tocca uno o più giorni in basso per vedere cosa comprare.</div>';return}
   const subNames=new Set(lastSubs.map(r=>r.n));
   const subsPanel=lastSubs.length?`<div class="cat subs"><h3>Sostituzioni</h3><div class="hint">Le quantità sono già sommate nella lista qui sotto.</div>${
     (()=>{const by=new Map();lastSubs.forEach(r=>{const g=by.get(r.orig)||{orig:r.orig,items:[],days:new Set()};g.items.push(r);r.days.forEach(d=>g.days.add(d));by.set(r.orig,g)});
@@ -953,19 +1158,18 @@ function renderShop(){
     groups[cn].sort((a,b)=>a.n.localeCompare(b.n,'it')).map(o=>{
       const split=both&&!(o.extra&&o.extra.length)?`<div class="split">${o.by.andrea?`<span class="a">Andrea ${fq(o,o.by.andrea)}</span>`:''}${o.by.silvia?`<span class="s">Silvia ${fq(o,o.by.silvia)}</span>`:''}</div>`:'';
       const sub=subNames.has(o.n)?'<span class="tag">con sostituzioni</span>':'';
-      return `<label class="item"><input type="checkbox" data-n="${esc(o.key)}"><div class="nm"><div class="nmrow"><span>${esc(o.n)}${sub}</span><span class="q">${esc(lineQty(o))}</span></div>${split}<div class="days-line">${daysLine(o,true)}</div></div></label>`}).join('')}</div>`).join('');
+      const op=detAll||detOpen.has(o.key);
+      return `<div class="srw"><div class="ln"><label><input type="checkbox" data-n="${esc(o.key)}"><span class="nm">${esc(o.n)}${sub}</span><span class="q">${esc(lineQty(o))}</span></label><button class="more" type="button" data-det="${esc(o.key)}" aria-expanded="${op}" aria-label="Dettagli ${esc(o.n)}">${CHEV}</button></div>${op?`<div class="det">${split}<div class="days-line">${daysLine(o,true)}</div></div>`:''}</div>`}).join('')}</div>`).join('');
 }
 $('shopWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shopWho=b.dataset.w;S.set('casa.shopWho',shopWho);renderShop()});
-(()=>{const el=$('shopDays');let x0=0,s0=0,down=false,moved=false;
-  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
-  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4){moved=true;el.classList.add('drag')}if(moved)el.scrollLeft=s0-dx});
-  addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){el.classList.remove('drag');const w=el.querySelector('.chip').offsetWidth+4;el.scrollTo({left:Math.round(el.scrollLeft/w)*w,behavior:'smooth'})}});
-  el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)})();
+dragScroll($('shopDays'));
+$('shopList').addEventListener('click',e=>{const b=e.target.closest('[data-det]');if(!b)return;const k=b.dataset.det;
+  if(detAll){detAll=false;S.set('casa.detAll',false);detOpen=new Set([...lastAgg.keys()].filter(x=>x!==k))}
+  else detOpen.has(k)?detOpen.delete(k):detOpen.add(k);keepScroll(renderShop)});
+$('detAll').onclick=()=>{detAll=!detAll;detOpen=new Set();S.set('casa.detAll',detAll);renderShop()};
+$('extraOpen').onclick=()=>{const f=$('extraForm');f.hidden=!f.hidden;$('extraOpen').setAttribute('aria-expanded',!f.hidden);if(!f.hidden)$('extraName').focus()};
 $('shopDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset.d;
   shopDates=shopDates.includes(ds)?shopDates.filter(x=>x!==ds):[...shopDates,ds];S.set('casa.shopDates',shopDates);renderShop()});
-document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const p=b.dataset.pre,g=gridStart();
-  shopDates=p==='next3'?range(today0(),3):p==='next7'?range(today0(),7):p==='this'?range(g,7):p==='next'?range(addD(g,7),7):[];
-  S.set('casa.shopDates',shopDates);renderShop()});
 let lastAgg=new Map();
 // annulla: le ultime azioni sulla lista restano annullabili per qualche secondo
 let undoStack=[];
@@ -1021,21 +1225,6 @@ $('extraList').addEventListener('change',e=>{const id=e.target.dataset.x;if(!id)
   if(x){const was=x.on;x.on=e.target.checked;pushUndo((x.on?'Preso: ':'Rimesso: ')+x.n,()=>{const y=extras.find(y=>y.id===id);if(y)y.on=was;S.set('casa.extras',extras)})}
   S.set('casa.extras',extras);keepScroll(renderShop)});
 function flash(t){$('toast').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('toast').textContent='',2500)}
-if($('copyList'))$('copyList').onclick=()=>{
-  const items=aggregate().filter(o=>!shopChk[o.key]),ex=extras.filter(x=>!x.on);
-  if(!items.length&&!ex.length){flash('Niente da copiare');return}
-  const groups={};items.forEach(o=>{(groups[catOfItem(o)]=groups[catOfItem(o)]||[]).push(o)});
-  const valid=new Set(gridDates());
-  const days=shopDates.filter(s=>valid.has(s)).sort().map(s=>short(pd(s))).join(', ');
-  const per=shopWho==='both'?'Andrea e Silvia':PEOPLE[shopWho].name;
-  let txt=`Lista della spesa · ${per}${days?` (${days})`:''}\n`;
-  txt+=CAT_ORDER.filter(c=>groups[c]).map(c=>`\n${c.toUpperCase()}\n`+groups[c].sort((a,b)=>a.n.localeCompare(b.n,'it')).map(o=>`- ${o.n}: ${lineQty(o)} · ${daysLine(o)}`).join('\n')).join('\n');
-  if(lastSubs.length)txt+=`\n\nSOSTITUZIONI (già sommate sopra)\n`+lastSubs.map(r=>`- ${r.n} al posto di ${r.orig} (${[...new Set(r.days)].map(dayLbl).join(', ')})`).join('\n');
-  if(ex.length)txt+=`\n\nFUORI DIETA\n`+ex.map(x=>`- ${x.n}${x.q?': '+x.q:''}`).join('\n');
-  const fallback=()=>{const ta=document.createElement('textarea');ta.className='copy';ta.value=txt;document.body.appendChild(ta);ta.select();
-    let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();flash(ok?'Lista copiata':'Copia non riuscita: seleziona il testo a mano')};
-  try{navigator.clipboard.writeText(txt).then(()=>flash('Lista copiata'),fallback)}catch(e){fallback()}
-};
 
 // ricerca
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'");
@@ -1060,6 +1249,7 @@ function renderSearch(){
   $('searchView').hidden=!on;$('searchView').style.display=on?'flex':'';
   $('dayView').style.display=on?'none':(lastView==='day'?'flex':'none');
   $('shopView').hidden=on||lastView!=='shop';$('shopView').style.display=!on&&lastView==='shop'?'flex':'';
+  document.body.dataset.view=on?'search':lastView;
   if(!on){if(searchWasOn){searchWasOn=false;if(lastView==='shop')renderShop();else renderDay()}return}
   searchWasOn=true;
   const res=search(q);
@@ -1068,50 +1258,33 @@ function renderSearch(){
     r.hits.map(h=>{const dt=absDate(h.p,h.abs),dd=DAYS[(dt.getDay()+6)%7];
       const gs=gsubFor(h.p,r.n);
       return `<button class="hit" data-p="${h.p}" data-a="${h.abs}"><span class="pp ${h.p}">${PEOPLE[h.p].name}</span><span class="wh">${dd} ${short(dt)} · ${h.mn}${h.dish?`<small>in ${esc(h.dish)}</small>`:''}</span><span class="q${gs?' struck':''}">${h.qty}</span></button>`}).join('')}</div>`).join('');
-  if(gFocus!=null){const f=$('gN'+gFocus);if(f)f.focus({preventScroll:true});gFocus=null}
 }
 // sostituzione in tutti i giorni (dalla ricerca)
-let gEdit=null,gFocus=null;
 const gsubLabel=s=>{const it=subItems(s);return it.map(i=>i.n.replace(/^./,x=>x.toUpperCase())+(i.q?' '+i.q:'')).join(' + ')+(it.length>1&&it.some(i=>!i.q)?' (in parti uguali)':'')};
 function gsBlock(r){
   const people=WHO.filter(p=>r.hits.some(h=>h.p===p));
   const cur=people.filter(p=>gsubFor(p,r.n)).map(p=>`<div class="gs"><span class="pp ${p}">${PEOPLE[p].name}</span><span class="wh">sempre al posto: <b>${esc(gsubLabel(gsubFor(p,r.n)))}</b></span><button class="minor" type="button" data-gdel="${p}" data-food="${esc(r.n)}">Togli</button></div>`).join('');
-  if(!gEdit||gEdit.food!==r.n)return cur+`<div class="gopen"><button class="gbtn" type="button" data-gopen="${esc(r.n)}" data-people="${people.join(',')}">⇄ Sostituisci in tutti i giorni</button></div>`;
-  const multi=gEdit.draft.length>1;
-  const rows=gEdit.draft.map((d,i)=>`<input type="text" id="gN${i}" data-gi="${i}" data-gf="n" placeholder="${i?'Altro prodotto…':'Al posto di '+esc(r.n)+' mangio…'}" value="${esc(d.n)}" aria-label="Alimento sostitutivo ${i+1}"><input type="text" id="gQ${i}" data-gi="${i}" data-gf="q" placeholder="${multi?'auto':'stessa'}" value="${esc(d.q)}" aria-label="Quantità ${i+1}"><button class="del${multi?'':' ghostdel'}" type="button" data-grm="${i}" aria-label="Togli questo prodotto">×</button>`).join('');
-  return cur+`<form class="subform gform" data-gform="1" autocomplete="off"><div class="gwho">Nella dieta di ${gEdit.people.map(p=>`<button type="button" class="chip" data-gp="${p}" aria-pressed="${gEdit.ps.has(p)}">${PEOPLE[p].name}</button>`).join('')}</div>${rows}<div class="acts"><button class="minor" type="button" data-gadd="1">+ Aggiungi un altro prodotto</button></div><div class="shint">Lascia vuota la quantità per usare quella prevista ogni giorno${multi?', divisa in parti uguali':''}. Le sostituzioni fatte su un singolo giorno restano valide.</div><div class="acts"><button class="btn" type="submit">Applica a tutti i giorni</button><button class="minor" type="button" data-gcancel="1">Annulla</button></div><div class="gerr" id="gErr"></div></form>`;
+  return cur+`<div class="gopen"><button class="gbtn" type="button" data-gopen="${esc(r.n)}">${cur?'Modifica':'Cambia in tutti i giorni'}</button></div>`;
 }
-$('searchView').addEventListener('input',e=>{const d=e.target.dataset;if(!gEdit||!d.gf)return;const r=gEdit.draft[+d.gi];if(r)r[d.gf]=e.target.value});
-$('searchView').addEventListener('submit',e=>{e.preventDefault();if(!gEdit)return;
-  const items=gEdit.draft.map(r=>({n:r.n.trim(),q:r.q.trim()})).filter(r=>r.n);
-  if(!gEdit.ps.size){$('gErr').textContent='Scegli almeno una dieta.';return}
-  if(!items.length){$('gErr').textContent='Scrivi almeno un prodotto.';$('gN0').focus();return}
-  gEdit.ps.forEach(p=>{gsubs[p]=gsubs[p]||{};gsubs[p][gEdit.food]={items:items.map(x=>({...x}))}});
-  S.set('casa.gsubs',gsubs);gEdit=null;keepScroll(renderSearch)});
 $('q').addEventListener('input',renderSearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('q').value='';renderSearch()}});
 $('qClear').onclick=()=>{$('q').value='';renderSearch();$('q').focus()};
 $('searchView').addEventListener('click',e=>{
   const g=e.target.closest('button');
   if(g&&!g.classList.contains('hit')){const d=g.dataset;
-    if(d.gopen){const people=d.people.split(',');const ex=people.map(p=>gsubFor(p,d.gopen)).find(Boolean);
-      gEdit={food:d.gopen,people,ps:new Set(people),draft:ex?subItems(ex).map(x=>({n:x.n||'',q:x.q||''})):[{n:'',q:''}]};gFocus=0}
-    else if(d.gp&&gEdit){gEdit.ps.has(d.gp)?gEdit.ps.delete(d.gp):gEdit.ps.add(d.gp)}
-    else if(d.gadd&&gEdit){gEdit.draft.push({n:'',q:''});gFocus=gEdit.draft.length-1}
-    else if(d.grm!=null&&gEdit&&gEdit.draft.length>1){gEdit.draft.splice(+d.grm,1)}
-    else if(d.gcancel){gEdit=null}
+    if(d.gopen){openSheet(canonFood(d.gopen),null);return}
     else if(d.gdel){delete (gsubs[d.gdel]||{})[d.food];S.set('casa.gsubs',gsubs)}
     else return;
     e.preventDefault();keepScroll(renderSearch);return}
-  const b=e.target.closest('.hit');if(!b)return;gEdit=null;
+  const b=e.target.closest('.hit');if(!b)return;
   who=b.dataset.p;S.set('casa.who',who);cur=+b.dataset.a;$('q').value='';view('day');window.scrollTo({top:0})});
 
 // viste
-function view(v){lastView=v;if(typeof undoStack!=='undefined'){undoStack=[];showUndo()}$('mainSearch').hidden=v==='shop';$('v-day').setAttribute('aria-pressed',v==='day');$('v-shop').setAttribute('aria-pressed',v==='shop');
+function view(v){lastView=v;document.body.dataset.view=v;if(typeof undoStack!=='undefined'){undoStack=[];showUndo()}$('mainSearch').hidden=v==='shop';$('v-day').setAttribute('aria-pressed',v==='day');$('v-shop').setAttribute('aria-pressed',v==='shop');
   $('q').value&&($('q').value='');$('qClear').hidden=true;$('searchView').hidden=true;$('searchView').style.display='';
   $('dayView').style.display=v==='day'?'flex':'none';const sh=$('shopView');sh.hidden=v!=='shop';sh.style.display=v==='shop'?'flex':'';
   document.body.classList.toggle('silvia',v==='day'&&who==='silvia');
-  S.set('casa.view',v);if(v==='shop')renderShop();else renderDay()}
+  S.set('casa.view',v);if(v==='shop')renderShop();else renderDay();window.scrollTo(0,0)}
 $('v-day').onclick=()=>view('day');$('v-shop').onclick=()=>view('shop');
 view(S.get('casa.view','day'));
 // altezza della barra in basso, per lasciare spazio al contenuto e al tasto Annulla
@@ -1121,18 +1294,21 @@ view(S.get('casa.view','day'));
 function applyShared(){
   checks=clone(synced['casa.checks'])||{andrea:{},silvia:{}};subs=clone(synced['casa.subs'])||{};gsubs=clone(synced['casa.gsubs'])||{};
   shopChk=clone(synced['casa.shopChk'])||{};extras=clone(synced['casa.extras'])||[]}
-function busy(){const a=document.activeElement;return editing||gEdit||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox')}
+function busy(){const a=document.activeElement;return sheet||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox')}
 // prende i dati dal server (dopo un controllo o un salvataggio) e ridisegna solo se qualcosa è cambiato
 function adopt(js){if(!js)return;let data;try{data=JSON.parse(js)}catch(e){return}
   if(pending.length||inFlight||busy())return; // si riprova al prossimo controllo
   const before=JSON.stringify(synced);synced=data;keepCopy();if(JSON.stringify(data)===before)return;applyShared();
   if(lastView==='shop')keepScroll(renderShop);else if($('q').value.trim().length>=2)renderSearch();else keepScroll(renderDay)}
+// app rimasta aperta da ieri: torna a oggi
+let dayStamp=iso(today0());
+function newDay(){const t=iso(today0());if(document.hidden||t===dayStamp||sheet)return;dayStamp=t;cur=clampAbs(who,todayAbs(who));if(lastView==='shop')renderShop();else renderDay()}
 // ogni 3 secondi chiede al server se c'è una versione nuova: se no, risponde subito senza leggere il Drive
 let pulling=false;
 function pull(){
   if(!SERVER||pulling||document.hidden||pending.length||inFlight||busy())return;pulling=true;
   SERVER.withSuccessHandler(js=>{pulling=false;adopt(js)}).withFailureHandler(()=>{pulling=false}).getAll(String(synced.__v||0))}
-if(SERVER){setInterval(pull,3000);document.addEventListener('visibilitychange',()=>{flushSave();pull()});window.addEventListener('pageshow',pull);
+if(SERVER){setInterval(pull,3000);document.addEventListener('visibilitychange',()=>{newDay();flushSave();pull()});window.addEventListener('pageshow',pull);
   window.addEventListener('online',()=>{flushSave();pull()});flushSave();pull()}
 else setTimeout(()=>alert('Manca il link dei dati: in index.html incolla il link /exec di Apps Script nella riga API.'),300);
 // app installabile: tiene la pagina sul telefono per aprirsi subito
